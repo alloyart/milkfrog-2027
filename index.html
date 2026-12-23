@@ -11,12 +11,21 @@ canvas,#front{width:100%;height:100%;display:block}
 #front[hidden]{display:none}
 #front{inset:0}
 #stage details{max-height:75%;max-width:90%!important}
-@media (orientation:portrait) and (pointer:coarse){
- #stage{width:min(100cqh,177.77778cqw);transform:rotate(90deg)}
-}
+#vertical{display:none}
 @media(pointer:coarse){
  #go{font-size:2.9cqw;min-height:min(44px,8.5cqw);bottom:4%;touch-action:manipulation}
  #go:active{bottom:3.6%}
+}
+@media (orientation:portrait){
+ body{background:#281c21}
+ #stage{width:min(100cqw,56.25cqh);aspect-ratio:9/16;overflow:hidden}
+ #stage canvas:first-of-type{position:absolute;inset:0;opacity:0;z-index:2}
+ #vertical{display:block;pointer-events:none}
+ #front{background:linear-gradient(#fff4d7 0 29%,transparent 29% 71%,#fff4d7 71%),url(cover.webp) center/100% auto no-repeat,#fff4d7}
+ #front:before,#front:after{position:absolute;left:0;width:100%;text-align:center;color:#af3827;content:"✦　✧　✦";font:bold 6cqw serif;top:19%}
+ #front:after{content:"";top:0;height:100%;pointer-events:none;background:repeating-linear-gradient(120deg,#ae3423 0 4cqw,#fff4d7 4cqw 6cqw,#346248 6cqw 10cqw,#fff4d7 10cqw 12cqw) top/100% 2cqw no-repeat,repeating-linear-gradient(120deg,#ae3423 0 4cqw,#fff4d7 4cqw 6cqw,#346248 6cqw 10cqw,#fff4d7 10cqw 12cqw) bottom/100% 2cqw no-repeat}
+ #go,#go:active{font-size:5.2cqw;bottom:17%;padding:3.4cqw 8cqw;box-shadow:0 1cqw #592913}
+ #stage details{position:absolute!important}
 }
 </style><div id="stage"><div id="front"><button id="go" disabled>准备中…</button></div><details style="position:fixed;bottom:2px;right:4px;color:white;background:#211e25bd;font:12px sans-serif;max-width:90vw;overflow:auto;z-index:4"><summary style="cursor:pointer">音乐与音效</summary><pre>Voice: edited character syllables from supplied recording 23.39.37.mov. Monkeys Spinning Monkeys — Kevin MacLeod (https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011) CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 Scratch Foundation / MIT Scratch Library — Slide Whistle, Tada, Bonk, Croak, String Pluck, Wood Tap, High Whoosh, Suction Cup. PCM conversion, playback speed and excerpt changes. CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
@@ -370,13 +379,14 @@ function value(){return state==='won'?([0,10,5,2,1][ledger.shots[+feb]]||1):0}
 let rush=false,dialog=0,said=0
 function speakFood(done){
  const lines=phase==='shore'?(sk.n===10?['妈妈，蛙上岸了，','行李还在那边']:['弹了 '+sk.n+' 下就沉了。','妈妈，湖底也是旷野。']):phase==='july'?['年中了，','蛙蛙要去旅行，','妈妈，蛙生是旷野','按空格进行跳跃']:june?['蛙发奖金啦！','买一身蛙模蛙样的衣服！','看准了再按停，','转盘还会溜一下！']:may?(done?(success?['蛙成功瘦了','0.01 斤！']:['蛙的肉没白长，','摔下来一点都不疼。']):['上个月不小心吃成牛蛙了，','这个月要瘦成闪电蛙！','按住抬臀，松开下沉，','撑住 30 秒，绿区加分！']):office?(done?['蛙处理了 '+count+' 份工作，','又新增了 '+(count+1)+' 份。']:['过年回来，有好多工作','等待蛙蛙处理，','蛙要大干一场！','不要盖到离职申请，','蛙的自拍和老板的脸']):done&&bombs>=3?['蛙蛙觅食','为什么总是踩雷啊']:done?['吃饱啦！','接住了 '+count+' 份美食！']:['上班好辛苦，','蛙要对自己好一点！','狂接美食30秒准备开始，','踩雷三次就出局！']
- let z=Math.min(1,dialog*6)
- c.save();c.translate(863,274);c.scale(z*1.32,z*1.33);c.fillStyle=cream;c.strokeStyle=ink;c.lineWidth=5;c.beginPath();c.moveTo(-165,72);c.quadraticCurveTo(-247,20,-192,-61);c.bezierCurveTo(-135,-142,196,-136,210,-9);c.quadraticCurveTo(231,125,-108,97);c.quadraticCurveTo(-137,133,-206,136);c.quadraticCurveTo(-168,110,-165,72);c.fill();c.stroke()
+ speech=[];let z=Math.min(1,dialog*6)
+ c.save();if(tall.matches)c.globalAlpha=0;c.translate(863,274);c.scale(z*1.32,z*1.33);c.fillStyle=cream;c.strokeStyle=ink;c.lineWidth=5;c.beginPath();c.moveTo(-165,72);c.quadraticCurveTo(-247,20,-192,-61);c.bezierCurveTo(-135,-142,196,-136,210,-9);c.quadraticCurveTo(231,125,-108,97);c.quadraticCurveTo(-137,133,-206,136);c.quadraticCurveTo(-168,110,-165,72);c.fill();c.stroke()
  let next=.18
  lines.forEach((line,i)=>{
  if(dialog>=next&&said<=i&&started&&ac.state==='running'&&bank.v1){
  said=i+1;stopTalk();phrase=play('v'+(done?[2,5]:[1,3,0,6,4])[i],.78,1,0,line.length*.107)}
  let k=Math.max(0,Math.floor((dialog-next)/.107)+1)
+ speech.push(line.slice(0,k).replace('按空格进行跳跃','水圈变金时点一下'))
  label(line.slice(0,k),0,done?-28+i*50:office?-68+i*32:-64+i*38,done?26:22,i>=3?'#b62921':ink)
  next+=line.length*.107+.17
  })
@@ -650,7 +660,7 @@ box(30,24,78,49,gold,6);label(feb?'02':'01',69,50,34,ink);label(feb?'红包拿�
 box(464,23,352,49,ink);label(feb?'躲开年货，站稳大红包':'躲开杂物，站稳高铁车顶',640,49,23,gold);label('全年剩余重启 '+retries+' 次',1107,49,22,cream,'right');box(1130,24,121,48,ink);label(muted?'声音 关':'声音 开',1190,49,22)
 if(state==='ready'){box(110,600,148,16,ink);box(119,599,130,6,gold)
 if(aim){for(let a of [122,246]){c.beginPath();c.moveTo(a,605);c.lineTo(x,y-37);c.strokeStyle=gold;c.lineWidth=6;c.stroke()}for(let j=1;j<35;j++){let s=j*.035,X=x+u*s,Y=y-43+v*s+700*s*s;if(Y>705||X<32||X>1248)break;c.fillStyle=j%3?cream:gold;c.beginPath();c.arc(X,Y,5-j*.065,0,7);c.fill()}}
-if(aim){let L=275;box(L,653,160,40,ink);box(L+10,670,82*power,7,gold);label(Math.round(power*100)+'%',L+125,674,18)}else label(feb?'按住奶蛙向左下拉，松手飞向右侧红包':'按住奶蛙向左下拉，松手飞向右侧高铁',640,674,24)}
+if(!tall.matches&&aim){let L=275;box(L,653,160,40,ink);box(L+10,670,82*power,7,gold);label(Math.round(power*100)+'%',L+125,674,18)}else if(!tall.matches)label(feb?'按住奶蛙向左下拉，松手飞向右侧红包':'按住奶蛙向左下拉，松手飞向右侧高铁',640,674,24)}
 if(state!=='miss'){c.save();c.translate(x+43*Math.sin(ride?angle:0),y-43*Math.cos(ride?angle:0));c.rotate(angle);c.translate(0,43);let h=92*(1-squash)+(state==='ready'?Math.sin(t*4)*2:0);art(6,0,-h+2,81*(1+squash),h);c.restore()}
 
 }
@@ -675,7 +685,7 @@ label(feb?'红包溜走了':'没赶上高铁',466,540,29)
 }
 if(age>.45){box(340,591,285,72,retries?cream:'#968d88',14);label(retries?'我要重启 · 全年余 '+retries+' 次':'全年重启已用完',482,628,23,ink);box(654,591,285,72,gold,14);label('下一关  →',796,628,27,ink)}
 }
-function pos(e){let b=el.getBoundingClientRect();if(matchMedia('(orientation:portrait) and (pointer:coarse)').matches)return [(e.clientY-b.top)*1280/b.height,(b.right-e.clientX)*720/b.width];return [(e.clientX-b.left)*1280/b.width,(e.clientY-b.top)*720/b.height]}
+function pos(e){let b=el.getBoundingClientRect();if(tall.matches)return verticalPoint(e,b);return [(e.clientX-b.left)*1280/b.width,(e.clientY-b.top)*720/b.height]}
 let sx,sy,power
 function point(e){let [X,Y]=pos(e),dy=Math.max(0,Y-sy),dx=Math.max(0,sx-X),d=Math.hypot(dx,dy),k=Math.min(1,109/(d||1));aim=dx>5&&dy>7&&d>12;power=d*k/109;x=184-(aim?dx*k:0);y=600+(aim?dy*k:0);u=dx*k*14.5;v=-dy*k*12.65;if(u>350&&u<1100&&v< -790){let assist=.76*Math.min(1,(u-350)/170,(1100-u)/160,(-v-790)/160);v+=(-1060-v)*assist;let flight=(-v+Math.sqrt(Math.max(0,v*v-2800*(y-417))))/1400;u+=((1065-x)/flight-u)*assist}}
 el.onpointerdown=e=>{if(held!=null||waitingFeb&&!secondReady)return;let [X,Y]=pos(e);if(reading)return letterPress(X,Y);started=true
@@ -760,13 +770,171 @@ function letterFrame(dt){
 
 }
 
+const tall=matchMedia('(orientation:portrait)')
+const vertical=document.createElement('canvas')
+vertical.width=720;vertical.height=1280;vertical.id='vertical';el.after(vertical)
+const pen=vertical.getContext('2d')
+let taps=[],dragStart=null,speech=[]
+function verticalPoint(e,b){
+ const X=(e.clientX-b.left)*720/b.width,Y=(e.clientY-b.top)*1280/b.height
+ if(e.type==='pointerdown')dragStart=null
+ if(held!=null&&dragStart)return [184+(X-dragStart[0])*.56,557+(Y-dragStart[1])*.56]
+ if(Y<105&&X>532)return [1190,45]
+ for(const [l,t,w,h,u,v] of taps)if(X>=l&&X<=l+w&&Y>=t&&Y<=t+h){
+  if(u==='drag'){dragStart=[X,Y];return [184,557]}
+  if(typeof u==='function')return u(X,Y)
+  return [u,v]
+ }
+ return office?[40,320]:[640,320]
+}
+function mobileFrame(){
+ if(!tall.matches)return
+ taps=[]
+ const p=pen
+ function rect(x,y,w,h,col,r=26){p.fillStyle=col;p.beginPath();p.roundRect(x,y,w,h,r);p.fill()}
+ function text(s,x,y,size,col=cream,max=640,align='center'){
+  p.font='900 '+size+'px "PingFang SC",sans-serif';p.textAlign=align;p.textBaseline='middle';p.fillStyle=col;p.fillText(s,x,y,max)
+ }
+ function tile(x,y,w,h,l,t,W,H=W*h/w,r=22){
+  p.save();p.beginPath();p.roundRect(l,t,W,H,r);p.clip();p.drawImage(el,x,y,w,h,l,t,W,H);p.restore()
+ }
+ function button(s,x,y,w,u,v,col=gold){
+  rect(x,y+8,w,92,'#321918',26);rect(x,y,w,92,col)
+  text(s,x+w/2,y+46,33,col===ink?cream:ink,w-24)
+  taps.push([x,y-6,w,106,u,v])
+ }
+ function again(first=false){
+  button(retries?'重启 × '+retries:'重启已用完',36,1100,276,472,first?625:562,cream)
+  button(lake?'揭晓我的 2027':'下一关 →',336,1100,348,800,first?625:562)
+ }
+ function hint(s,y=946){text(s,360,y,32,gold)}
+ const stage=lake?6:june?5:may?4:office?2:march?3:feb?1:0
+ const name=['坐等放假','红包拿来','蛙蛙疯狂盖章','大吃一顿','蛙蛙平板支撑','蛙模蛙样','旅行蛙蛙'][stage]
+ const bgPic=reading||phase==='year'||lake?wild:june?boutique:may?gymImage:office?imgs[25]:march?imgs[16]:imgs[7]
+ rect(0,0,720,1280,ink,0)
+ if(bgPic?.naturalWidth)p.drawImage(bgPic,400,0,405,720,0,0,720,1280)
+ rect(0,0,720,1280,'#211523a8',0)
+ rect(0,0,720,105,ink,0)
+ text(reading?'2027   蛙蛙来信':phase==='year'?'2027   年度奶蛙':'0'+(stage+1)+'   '+name,32,53,34,gold,355,'left')
+ if(!reading)text('总分 '+total(),461,54,27)
+ text(muted?'声音 关':'声音 开',619,54,28)
+ if(reading){
+  tile(0,102,404,520,188,120,344)
+  const k=Math.min(1,Math.max(.01,(letterTime-1.15)/1.18))
+  p.save();p.translate(360,786);p.scale(1,k)
+  rect(-334,-206,668,412,cream)
+  text('✦   来自 2027 的一封信   ✦',0,-132,32,'#a53423')
+  let n=Math.floor((letterTime-revealAt)/.092)
+  greeting.forEach((s,i)=>{text(s.slice(0,Math.max(0,n)),-292,-44+80*i,34,ink,584,'left');n-=s.length})
+  p.restore()
+  if(letterTime>=buttonAt)button(earlyReady?'人有兴趣':'准备中…',100,1080,520,808,590)
+  return
+ }
+ if(waitingFeb||march&&(phase==='year'?faces[ending>=22?ending-11:Math.min(ending,10)].pendingSrc:lake?flower.pendingSrc:june?acc.pendingSrc:may?berry.pendingSrc:staffPhoto.pendingSrc)){hint('蛙正在赶来…',640);return}
+ if(phase==='year'){
+  tile(28,164,480,480,165,126,390)
+  rect(20,534,680,570,cream)
+  text('你的2027活出了“'+types[ending][0]+'·蛙”',360,584,32,'#af3224',628)
+  let left=Math.floor((performance.now()-yearStart-1050)/33),row=646
+  const size=yearLines.reduce((a,s)=>a+Math.ceil(s.length/23),0)>10?24:26
+  yearLines.forEach((s,i)=>{
+   for(let j=0;j<s.length;j+=23){
+    text(s.slice(j,j+Math.min(23,Math.max(0,left))),56,row,size,i===3?'#ae3927':ink,610,'left')
+    row+=size+12;left-=Math.min(23,s.length-j)
+   }
+   row+=8;left-=4
+  })
+  if(left>=0)text('—— 想和你再玩一年的蛙',475,1066,23,'#97532d')
+  button('保存微信头像',32,1130,354,745,590);button('再玩一次',405,1130,284,1075,590,cream);return
+ }
+ if(briefing){
+  tile(134,160,330,390,174,163,372)
+  tile(506,174,710,310,18,663,684)
+  hint('轻点屏幕开始',1100);return
+ }
+ if(!march){
+  if(state==='won'||state==='miss'){
+   tile(state==='won'?300:210,75,state==='won'?680:920,500,16,260,688)
+   if(state==='miss')text(reason,360,826,34)
+   if(age>.45)again(true)
+   return
+  }
+  text(feb?'躲开年货，站稳大红包':'躲开杂物，站稳高铁车顶',360,213,38)
+  tile(0,86,1280,634,0,311,720,357,0)
+  if(state==='ready'){
+   rect(38,736,644,396,'#251b26db',40)
+   hint('按住下方，向左下拉，松手发射',802)
+   const X=dragStart&&held!=null?360+(x-184)/.56:360,Y=974+(y-600)/.56
+   p.strokeStyle=gold;p.lineWidth=7;p.beginPath();p.moveTo(360,974);p.lineTo(X,Y);p.stroke()
+   p.drawImage(imgs[6],X-56,Y-71,112,128)
+   text(aim?Math.round(power*100)+'%':'↙',482,978,50)
+   taps.push([0,690,720,570,'drag'],[38,500,140,180,'drag'])
+  }
+  return
+ }
+ if(june&&!lake&&(phase==='done'||phase==='pose')){
+  tile(106,96,402,454,104,116,510)
+  tile(506,174,710,310,18,708,684)
+  if(phase==="done"&&introTime>=fashionEnd()){
+   button('保存时尚照',26,1090,236,320,592,cream)
+   button(retries?'重启 × '+retries:'已用完',277,1090,184,640,592,cream)
+   button('下一关 →',476,1090,218,960,592)
+  }
+  return
+ }
+ if(['intro','done','shore','july'].includes(phase)){
+  tile(may?62:lake?110:june?148:215,174,460,348,93,143,534)
+  rect(28,580,664,450,cream,46)
+  speech.forEach((s,i)=>text(s,360,805+(i-(speech.length-1)/2)*71,36,i>=3?'#b62921':ink,610))
+  if(phase==='done'||phase==='shore')again()
+  else button(lake?'扔出去！':june?'开始换装':'开始倒数',108,1090,504,640,562)
+  return
+ }
+ if(phase==='spin'){
+  tile(142,120,420,540,146,117,428)
+  tile(594,150,625,352,12,694,696)
+  button(brake?'咔哒…':'停！',90,1110,540,900,556);return
+ }
+ if(lake){
+  text('水漂 '+sk.n+' / 10    '+(sk.life===2?'♥ ♥':sk.life?'♥ ♡':'♡ ♡'),360,254,38)
+  tile(0,86,1280,530,0,355,720)
+  hint('水圈变金时点一下',824);button(windowOpen()?'现在点！':'跳！',80,978,560,640,540,windowOpen()?gold:cream);return
+ }
+ text(Math.max(0,Math.ceil(30-Math.max(0,clock)))+' 秒',360,198,54,gold)
+ if(office){
+  if(clock<0){hint(String(Math.ceil(-clock)),615);return}
+  hint('别盖离职申请、自拍和老板脸',292)
+  for(let i=0;i<2;i++){
+   const top=403+i*228
+   tile(86,245+215*i,1108,213,10,top,700,178)
+   taps.push([10,top,700,178,(a,b)=>[86+(a-10)*1108/700,245+i*215+(b-top)*213/178]])
+  }
+  hint('大报表要连盖五下',1120)
+ }else if(may){
+  tile(272,101,736,82,24,310,672)
+  tile(100,180,1080,470,0,450,720)
+  hint('按住抬臀，松开下沉，保持在绿区',897)
+  button(pressing?'松开下沉':'按住抬臀',68,1030,584,640,540)
+ }else{
+  text('接住 '+count+' 份    ·    踩雷 '+bombs+'/3',360,295,33)
+  tile(0,86,1280,634,0,394,720,357,0)
+  rect(26,930,668,236,'#221824dd')
+  hint('←   左右滑动接美食   →',1040)
+  taps.push([0,110,720,1170,a=>[a*1280/720,500]])
+ }
+}
+
 function loop(now){
+ renderGame(now)
+ mobileFrame()
+}
+function renderGame(now){
  if(waitingFeb&&!secondReady){last=now;label("红包正在赶来…",640,350,30,gold);requestAnimationFrame(loop);return}
  if(!reading&&march){
  const needed=phase==='year'?[faces[ending>=22?ending-11:Math.min(ending,10)]]:lake?[flower]:june?[boutique,coats,model6,acc]:may?[gymImage,plankImage,flower,berry]:[staffPhoto,...original.slice(16)]
  if(needed.some(i=>i.pendingSrc)){last=now;box(420,305,440,90,ink);label('蛙正在赶来…',640,350,28,gold);requestAnimationFrame(loop);return}
  }
- if(reading){letterFrame(last?Math.min(.08,(now-last)/1000):0);last=now;requestAnimationFrame(loop);return}let dt=Math.min(march?.5:.05,(now-last)/1000);last=now;while(dt>0){let d=Math.min(dt,1/180);tick(d);dt-=d}draw();scoreHUD();requestAnimationFrame(loop)}
+ if(reading){letterFrame(last?Math.min(.08,(now-last)/1000):0);last=now;requestAnimationFrame(loop);return}let dt=Math.min(march?.5:.05,(now-last)/1000);last=now;while(dt>0){let d=Math.min(dt,1/180);tick(d);dt-=d}draw();if(!tall.matches)scoreHUD();requestAnimationFrame(loop)}
 const gymImage=new Image(),plankImage=new Image()
 gymImage.pendingSrc="art27.webp"
 plankImage.pendingSrc="art28.webp"
@@ -786,7 +954,7 @@ function introEnd(){return feb?4.6:5.7}
 function fashionEnd(){return .6+('精心打扮一番，成为“”蛙已经是上流蛙士！'.length+2+styleName.length)*.074}
 function frogLines(lines,t,highlight){
  box(510,178,700,300,cream,55)
- c.beginPath();c.moveTo(515,347);c.lineTo(june&&!lake?489:445,395);c.lineTo(535,405);c.fill()
+ if(!tall.matches){c.beginPath();c.moveTo(515,347);c.lineTo(june&&!lake?489:445,395);c.lineTo(535,405);c.fill()}
  let n=Math.floor(t/.074)
  lines.forEach((line,i)=>{
   if(n>=0&&voiceRow<i&&ac.state==='running'){
@@ -814,7 +982,7 @@ function fashionWin(){
  box(85,100,490,600,cream,12)
  c.shadowBlur=0;cover();c.restore()
  frogLines(['精心打扮一番，','成为“'+styleName+'”','蛙已经是上流蛙士！'],t-.32,1)
- if(t<fashionEnd())return
+ if(t<fashionEnd()||phase!=='done')return
  ;['保存时尚照',retries?'我要重启 × '+retries:'重启已用完','下一关 →'].forEach((v,i)=>{
   box(180+i*320,555,280,75,[cream,retries?gold:'#bbb',ink][i],14)
   label(v,320+i*320,592,26,i===2?cream:ink)
