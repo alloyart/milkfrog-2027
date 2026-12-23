@@ -1,11 +1,24 @@
-<!doctype html><html lang=zh><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>你想活出怎样的2027</title>
+<!doctype html><html lang=zh><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>你想活出怎样的2027</title>
 <link rel="preload" as="image" href="cover.webp"><link rel="preload" as="image" href="art51.webp"><link rel="preload" as="image" href="art35.webp"><style>*{margin:0}body{background:#1e191a;display:grid;place-items:center;height:100dvh;overflow:hidden}canvas{width:min(100vw,177.77778dvh);touch-action:none;cursor:crosshair}</style>
 <link rel="preload" as="image" href="cover.webp"><link rel="preload" as="image" href="art51.webp"><link rel="preload" as="image" href="art35.webp"><style>
 #front{position:absolute;width:min(100vw,177.77778dvh);aspect-ratio:16/9;background:#fff4d7 url(cover.webp) center/cover;z-index:5;container-type:inline-size}
 #go{position:absolute;bottom:6%;left:50%;transform:translateX(-50%) rotate(-1deg);font:900 2.45cqw "PingFang SC",sans-serif;letter-spacing:.08em;background:#c73a25;color:#fff6dc;padding:.8cqw 3.4cqw;border:.26cqw solid #592913;box-shadow:0 .4cqw #592913;border-radius:8cqw;cursor:pointer;white-space:nowrap}
 #go:active{bottom:5.6%;box-shadow:none}#go:hover{background:#e14624}#go:disabled{background:#925535}
-@media(orientation:portrait){#front:after{content:"横屏玩，蛙看得更清楚";position:absolute;top:110%;width:100%;text-align:center;color:#fff4d7;font:16px sans-serif}}
-</style><div id="front"><button id="go" disabled>准备中…</button></div><details style="position:fixed;bottom:2px;right:4px;color:white;background:#211e25bd;font:12px sans-serif;max-width:90vw;overflow:auto;z-index:4"><summary style="cursor:pointer">音乐与音效</summary><pre>Voice: edited character syllables from supplied recording 23.39.37.mov. Monkeys Spinning Monkeys — Kevin MacLeod (https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011) CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+body{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);height:auto;overscroll-behavior:none;container-type:size}
+#stage{position:relative;width:min(100cqw,177.77778cqh);aspect-ratio:16/9;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas,#front{width:100%;height:100%;display:block}
+#front[hidden]{display:none}
+#front{inset:0}
+#stage details{max-height:75%;max-width:90%!important}
+@media (orientation:portrait) and (pointer:coarse){
+ #stage{width:min(100cqh,177.77778cqw);transform:rotate(90deg)}
+}
+@media(pointer:coarse){
+ #go{font-size:2.9cqw;min-height:min(44px,8.5cqw);bottom:4%;touch-action:manipulation}
+ #go:active{bottom:3.6%}
+}
+</style><div id="stage"><div id="front"><button id="go" disabled>准备中…</button></div><details style="position:fixed;bottom:2px;right:4px;color:white;background:#211e25bd;font:12px sans-serif;max-width:90vw;overflow:auto;z-index:4"><summary style="cursor:pointer">音乐与音效</summary><pre>Voice: edited character syllables from supplied recording 23.39.37.mov. Monkeys Spinning Monkeys — Kevin MacLeod (https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011) CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 Scratch Foundation / MIT Scratch Library — Slide Whistle, Tada, Bonk, Croak, String Pluck, Wood Tap, High Whoosh, Suction Cup. PCM conversion, playback speed and excerpt changes. CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
 Bonk https://assets.scratch.mit.edu/internalapi/asset/dd93f7835a407d4de5b2512ec4a6a806.wav/get/
 Croak https://assets.scratch.mit.edu/internalapi/asset/c6ce0aadb89903a43f76fc20ea57633e.wav/get/
@@ -14,7 +27,7 @@ Slide Whistle https://assets.scratch.mit.edu/internalapi/asset/3858bab5ea1211ff3
 String Pluck https://assets.scratch.mit.edu/internalapi/asset/d658129427a96764819cb9bd52076860.wav/get/
 Suction Cup https://assets.scratch.mit.edu/internalapi/asset/76b9d125d013562dc4f423525b028a19.wav/get/
 Tada https://assets.scratch.mit.edu/internalapi/asset/10eed5b6b49ec7baf1d4b3b3fad0ac99.wav/get/
-Wood Tap https://assets.scratch.mit.edu/internalapi/asset/de5b41c7080396986873d97e9e47acf6.wav/get/</pre></details><canvas width=1280 height=720></canvas><script>
+Wood Tap https://assets.scratch.mit.edu/internalapi/asset/de5b41c7080396986873d97e9e47acf6.wav/get/</pre></details><canvas width=1280 height=720></canvas></div><script>
 const el=document.querySelector('canvas'),c=el.getContext('2d'),imgs=["art0.webp","art1.webp","art2.webp","art3.webp","art4.webp","art5.webp","art6.webp","art7.webp","art8.webp","art9.webp","art10.webp","art11.webp","art12.webp","art13.webp","art14.webp","art15.webp","art16.webp","art17.webp","art18.webp","art19.webp","art20.webp","art21.webp","art22.webp","art23.webp","art24.webp","art25.webp"].map(src=>Object.assign(new Image,{pendingSrc:src})),names=['车票','行李箱','身份证','编织袋','飞机','高铁'],rand=(a,b)=>a+Math.random()*(b-a),cream='#fff5d8',gold='#ffda57',ink='#211e25'
 let feb=false,original=imgs.slice()
 function enterFeb(){
@@ -237,10 +250,10 @@ function outfit(X,Y,z){
 function cover(){
  box(85,100,490,600,cream,12);box(99,114,462,486,'#ae3b34',6)
  for(let i=0;i<13;i++)label('✦',126+(i*139)%410,152+i*34,19,gold)
- label('W A   /   0 6',330,151,25);outfit(330,224,.94);label(styleName,330,649,38,ink)
+ label('W A   /   0 6',330,151,25);outfit(330,224,.94);label(styleName,330,649,Math.min(41,454/styleName.length),ink)
 }
 function saveCover(){
- let photo=document.createElement('canvas');photo.width=490;photo.height=600;photo.getContext('2d').drawImage(el,137,171,397,486,0,0,490,600)
+ let photo=document.createElement('canvas');photo.width=490;photo.height=600;photo.getContext('2d').drawImage(el,140,120,343,420,0,0,490,600)
  let link=document.createElement('a');link.href=photo.toDataURL();link.download='蛙模蛙样-'+styleName+'.png';link.click()
 }
 function shopDraw(){if(lake)return waterDraw();
@@ -374,7 +387,9 @@ function adjust(n){
  ledger.best[i]+=delta;points+=delta;save();return delta
 }
 function resetFrom(i){ledger.best.fill(0,i);save()}
-function scoreHUD(){box(22,110,216,61,'#211e25ed',14);label('全年总分 '+total(),130,141,28,gold)}
+function scoreHUD(){
+ if(june&&!lake&&(phase==='pose'||phase==='done')){label('全年总分 '+total(),640,43,28,gold);return}
+ box(22,110,216,61,'#211e25ed',14);label('全年总分 '+total(),130,141,28,gold)}
 function kitchen(p='intro'){office=false;resetFrom(3);
  if(!started&&p==='intro'){started=true;sound()}rush=false;said=dialog=0;document.querySelector("details").hidden=true;stopTalk();march=true;phase=p;state='food';document.title='04 · 大吃一顿';bg.volume=.15;held=null;keys={};clock=-3;points=count=bombs=bonus=seq=flash=spawn=0;beat=4;goal=px=640;items=[];fx=[];bag=[];prevLane=-1
 }
@@ -660,7 +675,7 @@ label(feb?'红包溜走了':'没赶上高铁',466,540,29)
 }
 if(age>.45){box(340,591,285,72,retries?cream:'#968d88',14);label(retries?'我要重启 · 全年余 '+retries+' 次':'全年重启已用完',482,628,23,ink);box(654,591,285,72,gold,14);label('下一关  →',796,628,27,ink)}
 }
-function pos(e){let b=el.getBoundingClientRect();return [(e.clientX-b.left)*1280/b.width,(e.clientY-b.top)*720/b.height]}
+function pos(e){let b=el.getBoundingClientRect();if(matchMedia('(orientation:portrait) and (pointer:coarse)').matches)return [(e.clientY-b.top)*1280/b.height,(b.right-e.clientX)*720/b.width];return [(e.clientX-b.left)*1280/b.width,(e.clientY-b.top)*720/b.height]}
 let sx,sy,power
 function point(e){let [X,Y]=pos(e),dy=Math.max(0,Y-sy),dx=Math.max(0,sx-X),d=Math.hypot(dx,dy),k=Math.min(1,109/(d||1));aim=dx>5&&dy>7&&d>12;power=d*k/109;x=184-(aim?dx*k:0);y=600+(aim?dy*k:0);u=dx*k*14.5;v=-dy*k*12.65;if(u>350&&u<1100&&v< -790){let assist=.76*Math.min(1,(u-350)/170,(1100-u)/160,(-v-790)/160);v+=(-1060-v)*assist;let flight=(-v+Math.sqrt(Math.max(0,v*v-2800*(y-417))))/1400;u+=((1065-x)/flight-u)*assist}}
 el.onpointerdown=e=>{if(held!=null||waitingFeb&&!secondReady)return;let [X,Y]=pos(e);if(reading)return letterPress(X,Y);started=true
@@ -768,10 +783,10 @@ const wild=new Image();wild.pendingSrc="art35.webp"
 let briefing=false,introTime=0,voiceRow=-1
 const introduced=[false,false]
 function introEnd(){return feb?4.6:5.7}
-function fashionEnd(){return 2.4+styleName.length*.08}
+function fashionEnd(){return .6+('精心打扮一番，成为“”蛙已经是上流蛙士！'.length+2+styleName.length)*.074}
 function frogLines(lines,t,highlight){
  box(510,178,700,300,cream,55)
- c.beginPath();c.moveTo(515,347);c.lineTo(445,395);c.lineTo(535,405);c.fill()
+ c.beginPath();c.moveTo(515,347);c.lineTo(june&&!lake?489:445,395);c.lineTo(535,405);c.fill()
  let n=Math.floor(t/.074)
  lines.forEach((line,i)=>{
   if(n>=0&&voiceRow<i&&ac.state==='running'){
@@ -790,9 +805,14 @@ function showIntro(){
 function fashionWin(){
  const t=introTime
  c.save();c.beginPath();c.rect(0,86,1280,634);c.clip()
- c.translate(40,20);c.scale(.9,.82);yearSun(t);c.restore()
- const z=.87+.16*Math.sin(Math.min(1,t/.75)*Math.PI)
- outfit(290,515-374*z+4*Math.sin(t*4),z)
+ box(0,86,1280,634,'#29151b70',0)
+ c.translate(311.5,330)
+ c.save();c.scale(1.15,1.15);c.translate(-268,-400);yearSun(t);c.restore()
+ const u=Math.min(1,t/.62),z=.7*(1+2.6*(u-1)**3+1.6*(u-1)**2)
+ c.scale(z,z);c.translate(-330,-400)
+ c.shadowColor='#ffcd48';c.shadowBlur=32
+ box(85,100,490,600,cream,12)
+ c.shadowBlur=0;cover();c.restore()
  frogLines(['精心打扮一番，','成为“'+styleName+'”','蛙已经是上流蛙士！'],t-.32,1)
  if(t<fashionEnd())return
  ;['保存时尚照',retries?'我要重启 × '+retries:'重启已用完','下一关 →'].forEach((v,i)=>{
